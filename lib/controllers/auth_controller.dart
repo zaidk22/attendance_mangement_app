@@ -59,7 +59,11 @@ class AuthController extends GetxController {
       return e.message;
     }
   }
-
+  Future<void> signOut()async {
+ await   _auth.signOut();
+  await storage.delete(key: 'uid');
+ Get.offAllNamed('/login');
+  }
   Future<String?> register(String name, String email, String password, String role) async {
     try {
       loading.value = true;
@@ -84,9 +88,5 @@ class AuthController extends GetxController {
     }
   }
 
-  Future<void> signOut()async {
- await   _auth.signOut();
-  await storage.delete(key: 'uid');
- Get.offAllNamed('/login');
-  }
+
 }

@@ -8,20 +8,21 @@ import 'screens/dashboard_screen.dart';
 import 'screens/attendance_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 
+import 'utils/firebase_constants.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-     await Firebase.initializeApp(
 
-      name: "Attendance",
+await Firebase.initializeApp(
+  name: FirebaseConstants.appName,
   options: const FirebaseOptions(
-    apiKey: "AIzaSyBym9Zgf-G1o38C4DkysicI_CBRUDkvu6s",
-    appId: "1:502375839339:android:e45cee2f11cd81018b232e",
-    messagingSenderId: "502375839339",
-    projectId: "attendance-manager-279aa",
-    storageBucket: "attendance-manager-279aa.appspot.com",
-
+    apiKey: FirebaseConstants.apiKey,
+    appId: FirebaseConstants.appId,
+    messagingSenderId: FirebaseConstants.messagingSenderId,
+    projectId: FirebaseConstants.projectId,
+    storageBucket: FirebaseConstants.storageBucket,
   ),
 );
 
